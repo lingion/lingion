@@ -219,6 +219,9 @@ def main() -> int:
         '<text x="1000" y="340" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#71809a">LONGEST DAYS</text>'
     )
 
+    # Metrics as a printed ledger, not five SaaS cards: one ink rule above,
+    # plain label over value per column, hairline dashed separators between
+    # columns — the same dotted-leader vocabulary as the grade slip.
     metric_specs = [
         ("REPOSITORY STARS", stars),
         ("COMMITS · LIFETIME", n_with_thousands(totals["commits"])),
@@ -226,13 +229,21 @@ def main() -> int:
         ("ISSUES OPENED", n_with_thousands(totals["issues"])),
         ("PR REVIEWS", n_with_thousands(totals["reviews"])),
     ]
-    metric_parts = ['<g>']
+    metric_parts = [
+        '<g>'
+        '<line x1="60" y1="394" x2="1140" y2="394" stroke="#14213d" stroke-width="2"/>'
+    ]
     for i, (label, value) in enumerate(metric_specs):
         x = 60 + i * 220
+        if i:
+            metric_parts.append(
+                f'<line x1="{x - 16}" y1="410" x2="{x - 16}" y2="486" '
+                'stroke="#53627d" stroke-width="1" stroke-dasharray="2 5" '
+                'stroke-linecap="round" opacity="0.55"/>'
+            )
         metric_parts.append(
-            f'<rect x="{x}" y="394" width="204" height="100" rx="16" fill="#ffffff" stroke="#e1e8f5" stroke-width="1.5"/>'
-            f'<text x="{x+18}" y="427" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#71809a">{label}</text>'
-            f'<text x="{x+18}" y="472" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#2457c5">{value}</text>'
+            f'<text x="{x}" y="428" font-family="Courier New,monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#53627d">{label}</text>'
+            f'<text x="{x}" y="474" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#2457c5">{value}</text>'
         )
     metric_parts.append('</g>')
     metrics = ''.join(metric_parts)
