@@ -22,10 +22,10 @@ from pathlib import Path
 
 from calculate_rank import calculate_rank
 
-CAL_X = 660
-CAL_Y = 408
-CELL = 8          # 8px stride
-DOT = 7           # 7px square inside the stride
+CAL_X = 150
+CAL_Y = 590
+CELL = 17         # larger, more legible calendar cells
+DOT = 12          # square inside the stride
 WEEKS = 53        # exactly 53 weeks shown
 DAYS_PER_WEEK = 7
 
@@ -167,77 +167,73 @@ def main() -> int:
         repos=totals["repos"],
     )
 
+    # A single editorial grid: identity + grade, a unified metrics strip, then
+    # a full-width contribution calendar. Keep all data sourced from the payload.
     left = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
-        '<rect width="600" height="630" fill="#dbeafe"/>'
-        '<rect x="600" y="0" width="600" height="630" fill="#dbeafe"/>'
-        '<line x1="600" y1="20" x2="600" y2="610" stroke="#1f2937" stroke-width="2" stroke-dasharray="6 4"/>'
-        '<text x="60" y="72" font-family="Courier New,monospace" font-size="16" font-weight="700" letter-spacing="4" fill="#1f2937">ZINE</text>'
-        '<text x="60" y="190" font-family="Arial Black,sans-serif" font-size="100" fill="#1f2937">lingion</text>'
-        f'<text x="60" y="234" font-family="Arial,sans-serif" font-size="18" fill="#1f2937">Harbin, China · lingion.is-a.dev</text>'
-        f'<text x="60" y="266" font-family="Arial,sans-serif" font-size="18" fill="#1f2937">GitHub member since {since}</text>'
-        '<rect x="46" y="282" width="320" height="84" fill="#1d4ed8" opacity="0.22" transform="rotate(-2 200 322)"/>'
-        f'<text x="60" y="356" font-family="Arial Black,sans-serif" font-size="80" fill="#1d4ed8">{n_with_thousands(total)}</text>'
-        f'<text x="60" y="386" font-family="Arial,sans-serif" font-size="18" fill="#1f2937">Contributions · Last 12 months ({rng})</text>'
-        '<g font-family="Arial,sans-serif" font-size="17" fill="#1f2937">'
-        '<text x="60" y="436">Repository stars</text>'
-        '<text x="60" y="464">Commits · lifetime</text>'
-        '<text x="60" y="492">Pull requests · lifetime</text>'
-        '<text x="60" y="520">Issues opened · lifetime</text>'
-        '<text x="60" y="548">PR reviews · lifetime</text>'
-        '</g>'
-        '<g stroke="#1f2937" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round" opacity="0.5">'
-        '<line x1="200" y1="432" x2="475" y2="432"/>'
-        '<line x1="220" y1="460" x2="475" y2="460"/>'
-        '<line x1="260" y1="488" x2="475" y2="488"/>'
-        '<line x1="255" y1="516" x2="475" y2="516"/>'
-        '<line x1="230" y1="544" x2="475" y2="544"/>'
-        '</g>'
-        '<g font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="end">'
-        f'<text x="540" y="436">{stars}</text>'
-        f'<text x="540" y="464">{n_with_thousands(totals["commits"])}</text>'
-        f'<text x="540" y="492">{totals["prs"]}</text>'
-        f'<text x="540" y="520">{totals["issues"]}</text>'
-        f'<text x="540" y="548">{n_with_thousands(totals["reviews"])}</text>'
-        '</g>'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">'
+        '<rect width="1200" height="800" fill="#f4f7ff"/>'
+        '<rect width="1200" height="8" fill="#2457c5"/>'
+        '<text x="60" y="66" font-family="Courier New,monospace" font-size="15" font-weight="700" letter-spacing="4" fill="#53627d">ZINE  /  GITHUB PROFILE</text>'
+        '<text x="60" y="164" font-family="Arial,sans-serif" font-size="78" font-weight="700" letter-spacing="-3" fill="#14213d">lingion</text>'
+        f'<text x="64" y="202" font-family="Arial,sans-serif" font-size="17" fill="#53627d">Harbin, China  ·  lingion.is-a.dev  ·  Member since {since}</text>'
+        f'<text x="60" y="306" font-family="Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="#2457c5">{n_with_thousands(total)}</text>'
+        '<text x="66" y="338" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#53627d">CONTRIBUTIONS IN THE LAST 12 MONTHS</text>'
+        f'<text x="66" y="362" font-family="Arial,sans-serif" font-size="14" fill="#71809a">{rng}</text>'
+        # grade panel
+        '<rect x="820" y="54" width="320" height="300" rx="22" fill="#e4ecff"/>'
+        '<text x="854" y="94" font-family="Courier New,monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#53627d">ACTIVITY GRADE</text>'
+        f'<text x="850" y="218" font-family="Arial,sans-serif" font-size="116" font-weight="800" letter-spacing="-5" fill="#2457c5">{rank["level"]}</text>'
+        f'<text x="856" y="252" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#2457c5">TOP {rank["percentile"]:.1f}%  ·  LIFETIME</text>'
+        '<line x1="854" y1="274" x2="1106" y2="274" stroke="#bdcbea" stroke-width="1.5"/>'
+        f'<text x="858" y="322" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#14213d">{cur}</text>'
+        '<text x="858" y="340" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#71809a">CURRENT DAYS</text>'
+        f'<text x="1000" y="322" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#14213d">{best}</text>'
+        '<text x="1000" y="340" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#71809a">LONGEST DAYS</text>'
     )
 
+    metric_specs = [
+        ("REPOSITORY STARS", stars),
+        ("COMMITS · LIFETIME", n_with_thousands(totals["commits"])),
+        ("PULL REQUESTS", n_with_thousands(totals["prs"])),
+        ("ISSUES OPENED", n_with_thousands(totals["issues"])),
+        ("PR REVIEWS", n_with_thousands(totals["reviews"])),
+    ]
+    metric_parts = ['<g>']
+    for i, (label, value) in enumerate(metric_specs):
+        x = 60 + i * 220
+        metric_parts.append(
+            f'<rect x="{x}" y="394" width="204" height="100" rx="16" fill="#ffffff" stroke="#e1e8f5" stroke-width="1.5"/>'
+            f'<text x="{x+18}" y="427" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#71809a">{label}</text>'
+            f'<text x="{x+18}" y="472" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#2457c5">{value}</text>'
+        )
+    metric_parts.append('</g>')
+    metrics = ''.join(metric_parts)
+
     right = (
-        '<text x="660" y="72" font-family="Courier New,monospace" font-size="16" font-weight="700" letter-spacing="4" fill="#1f2937">ACTIVITY</text>'
-        f'<text x="660" y="196" font-family="Arial,sans-serif" font-size="72" font-weight="900" fill="#1d4ed8">{rank["level"]}</text>'
-        '<text x="660" y="232" font-family="Arial,sans-serif" font-size="18" fill="#1f2937">Activity Grade</text>'
-        f'<text x="660" y="260" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">TOP {rank["percentile"]:.1f}% · LIFETIME</text>'
-        f'<text x="700" y="304" font-family="Arial Black,sans-serif" font-size="56" fill="#1f2937" text-anchor="middle">{cur}</text>'
-        '<text x="700" y="332" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#1f2937" text-anchor="middle">CURRENT · DAYS</text>'
-        f'<text x="970" y="304" font-family="Arial Black,sans-serif" font-size="56" fill="#1f2937" text-anchor="middle">{best}</text>'
-        '<text x="970" y="332" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#1f2937" text-anchor="middle">LONGEST · DAYS</text>'
-        '<line x1="838" y1="248" x2="838" y2="340" stroke="#1f2937" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>'
-        '<text x="660" y="372" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#1f2937">CONTRIBUTION CALENDAR · '
-        f'{rng.upper()}'
-        '</text>'
+        '<text x="60" y="548" font-family="Courier New,monospace" font-size="15" font-weight="700" letter-spacing="3" fill="#53627d">CONTRIBUTION CALENDAR</text>'
+        f'<text x="1140" y="548" font-family="Arial,sans-serif" font-size="13" fill="#71809a" text-anchor="end">{rng}</text>'
     )
 
     legend = (
-        '<g font-family="Arial,sans-serif" font-size="14" fill="#1f2937">'
-        '<text x="915" y="506">Less</text>'
-        '<text x="1053" y="506">More</text>'
+        '<g font-family="Arial,sans-serif" font-size="12" fill="#71809a">'
+        '<text x="920" y="746">Less</text>'
+        '<text x="1085" y="746">More</text>'
         '</g>'
         '<g>'
-        '<rect x="951" y="494" width="14" height="14" fill="#ebedf0" stroke="#1f2937" stroke-opacity="0.25"/>'
-        '<rect x="971" y="494" width="14" height="14" fill="#9be9a8" stroke="#1f2937" stroke-opacity="0.25"/>'
-        '<rect x="991" y="494" width="14" height="14" fill="#40c463" stroke="#1f2937" stroke-opacity="0.25"/>'
-        '<rect x="1011" y="494" width="14" height="14" fill="#30a14e" stroke="#1f2937" stroke-opacity="0.25"/>'
-        '<rect x="1031" y="494" width="14" height="14" fill="#216e39" stroke="#1f2937" stroke-opacity="0.25"/>'
+        '<rect x="955" y="735" width="13" height="13" rx="3" fill="#ebedf0"/>'
+        '<rect x="979" y="735" width="13" height="13" rx="3" fill="#9be9a8"/>'
+        '<rect x="1003" y="735" width="13" height="13" rx="3" fill="#40c463"/>'
+        '<rect x="1027" y="735" width="13" height="13" rx="3" fill="#30a14e"/>'
+        '<rect x="1051" y="735" width="13" height="13" rx="3" fill="#216e39"/>'
         '</g>'
     )
 
     foot = (
-        f'<text x="60" y="600" font-family="Georgia, \'Times New Roman\', serif" font-size="13" font-style="italic" opacity="0.72" fill="#1f2937">'
-        f'GitHub Readme Stats rank · public repositories only · Followers {followers} · Peak {pd.strftime("%b %-d, %Y")}: {pn} · {active} active days'
-        '</text></svg>'
+        f'<text x="60" y="778" font-family="Arial,sans-serif" font-size="11" fill="#8a96aa">PUBLIC REPOSITORIES ONLY  ·  FOLLOWERS {followers}  ·  PEAK {pd.strftime("%b %-d, %Y").upper()}: {pn}  ·  {active} ACTIVE DAYS</text>'
+        '</svg>'
     )
 
-    out = left + right + months_row(weeks) + heatmap(weeks) + legend + foot
+    out = left + metrics + right + months_row(weeks) + heatmap(weeks) + legend + foot
     sys.stdout.write(out)
     return 0
 

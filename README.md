@@ -1,7 +1,7 @@
 # lingion
 
 <p align="center">
-  <img src="https://zine-card.lingion04.workers.dev/docs/zine.svg?v=232d53c2ea0a" alt="lingion — GitHub contribution zine card" width="720" />
+  <img src="https://zine-card.lingion04.workers.dev/docs/zine.svg?v=14aa413a0974" alt="lingion — GitHub contribution zine card" width="720" />
 </p>
 
 我大抵是那种坐在屏幕前、手指悬在键盘上方、突然发现自己又造了一个轮子的人。
