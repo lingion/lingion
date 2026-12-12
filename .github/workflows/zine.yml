@@ -26,14 +26,35 @@ jobs:
       - name: Render zine.svg
         run: python3 scripts/render_zine.py < out/zine.json > docs/zine.svg
 
+      - name: Bust card cache when SVG changes
+        run: |
+          SVG_HASH=$(sha256sum docs/zine.svg | cut -c1-12)
+          python3 - "$SVG_HASH" <<'PY'
+          import re, sys
+          from pathlib import Path
+          digest = sys.argv[1]
+          path = Path("README.md")
+          content = path.read_text(encoding="utf-8")
+          updated, count = re.subn(
+              r'(/docs/zine\.svg)(?:\?v=[a-f0-9]+)?',
+              lambda match: f"{match.group(1)}?v={digest}",
+              content,
+              count=1,
+          )
+          if count != 1:
+              raise SystemExit("Could not find the zine card URL in README.md")
+          path.write_text(updated, encoding="utf-8")
+          print(f"Zine cache key: {digest}")
+          PY
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet docs/zine.svg; then
+          if git diff --quiet -- docs/zine.svg README.md; then
             echo "no change — skip commit"
           else
-            git add docs/zine.svg
-            git commit -m "chore(zine): refresh card data"
+            git add docs/zine.svg README.md
+            git commit -m "chore(zine): refresh card data and cache key"
             git push
           fi
