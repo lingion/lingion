@@ -34,6 +34,33 @@ def n_with_thousands(n: int) -> str:
     return f"{n:,}"
 
 
+def text_width(s: str, size: float, tracking: float = 0.0) -> float:
+    """Approximate rendered width of Arial Bold text (advance widths in em).
+
+    Used only to size the highlighter swipes behind numbers, so an estimate
+    within a few pixels is fine; the swipe is deliberately wider than the text.
+    """
+    digit = 0.556
+    narrow = {",": 0.278, ".": 0.278, " ": 0.278}
+    w = sum(narrow.get(ch, digit) for ch in s) * size
+    return w + tracking * max(len(s) - 1, 0)
+
+
+def highlighter(x: float, baseline: float, text: str, size: float,
+                tracking: float = 0.0, angle: float = -1.6) -> str:
+    """A translucent marker swipe behind a number, slightly rotated like a
+    hand-drawn highlight. Must be emitted before the text it sits behind."""
+    w = text_width(text, size, tracking) + 30
+    h = size * 0.78
+    y = baseline - size * 0.70
+    cx, cy = x + w / 2 - 15, y + h / 2
+    return (
+        f'<rect x="{x - 15:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" '
+        f'fill="#2457c5" opacity="0.16" '
+        f'transform="rotate({angle} {cx:.0f} {cy:.0f})"/>'
+    )
+
+
 def months_row(weeks: list[dict]) -> str:
     """Place a 3-letter month label at the first week whose day-1 is in a new month."""
     parts: list[str] = []
@@ -176,7 +203,8 @@ def main() -> int:
         '<text x="60" y="66" font-family="Courier New,monospace" font-size="15" font-weight="700" letter-spacing="4" fill="#53627d">ZINE  /  GITHUB PROFILE</text>'
         '<text x="60" y="164" font-family="Arial,sans-serif" font-size="78" font-weight="700" letter-spacing="-3" fill="#14213d">lingion</text>'
         f'<text x="64" y="202" font-family="Arial,sans-serif" font-size="17" fill="#53627d">Harbin, China  ·  lingion.is-a.dev  ·  Member since {since}</text>'
-        f'<text x="60" y="306" font-family="Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="#2457c5">{n_with_thousands(total)}</text>'
+        + highlighter(60, 306, n_with_thousands(total), 88, tracking=-3)
+        + f'<text x="60" y="306" font-family="Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="#2457c5">{n_with_thousands(total)}</text>'
         '<text x="66" y="338" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#53627d">CONTRIBUTIONS IN THE LAST 12 MONTHS</text>'
         f'<text x="66" y="362" font-family="Arial,sans-serif" font-size="14" fill="#71809a">{rng}</text>'
         # grade panel
