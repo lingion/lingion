@@ -19,7 +19,7 @@
 代码不过是代码。它们存在，只因为我在某个时刻决定让它们存在。仅此而已。
 
 ---
-<small>*哈尔滨工程大学在读。写代码，造轮子，偶尔在 <a href="https://blog.qdp.qzz.io">blog.qdp.qzz.io</a> 写点东西。*</small>
+<small>*哈尔滨工程大学在读。写代码，造轮子，偶尔在 <a href="https://lingion.is-a.dev">Lingion is a dev</a> 写点东西。*</small>
 
 ---
 <!-- GITEE-STATS:START -->
