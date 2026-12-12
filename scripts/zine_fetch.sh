@@ -75,8 +75,8 @@ prs = search_count("issues", f"author:{LOGIN} type:pr is:public")
 issues = search_count("issues", f"author:{LOGIN} type:issue is:public")
 
 # GRS uses totalPullRequestReviewContributions. GraphQL limits each collection to <= 1 year,
-# so accumulate contiguous windows from account creation to now. Private contributions are
-# represented separately as restrictedContributionsCount and are intentionally not added.
+# so accumulate contiguous windows from account creation to now. Use the per-repository
+# breakdown and explicitly discard private repositories, even when the token can see them.
 start = dt.datetime.fromisoformat(created_at.replace("Z", "+00:00"))
 now = dt.datetime.now(dt.timezone.utc)
 reviews = 0
@@ -84,7 +84,10 @@ cursor = start
 review_query = '''query($from: DateTime!, $to: DateTime!) {
   user(login: "lingion") {
     contributionsCollection(from: $from, to: $to) {
-      totalPullRequestReviewContributions
+      pullRequestReviewContributionsByRepository(maxRepositories: 100) {
+        repository { isPrivate }
+        contributions { totalCount }
+      }
     }
   }
 }'''
@@ -93,7 +96,9 @@ while cursor < now:
     user = graphql(review_query,
                    **{"from": cursor.isoformat().replace("+00:00", "Z"),
                       "to": end.isoformat().replace("+00:00", "Z")})
-    reviews += user["contributionsCollection"]["totalPullRequestReviewContributions"]
+    review_repos = user["contributionsCollection"]["pullRequestReviewContributionsByRepository"]
+    reviews += sum(repo["contributions"]["totalCount"] for repo in review_repos
+                   if not repo["repository"]["isPrivate"])
     cursor = end + dt.timedelta(seconds=1)
 
 # Current 12-month calendar remains a visual activity snapshot, separate from lifetime grade.
