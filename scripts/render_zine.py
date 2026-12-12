@@ -20,6 +20,8 @@ import json
 import sys
 from pathlib import Path
 
+from calculate_rank import calculate_rank
+
 CAL_X = 660
 CAL_Y = 408
 CELL = 8          # 8px stride
@@ -141,6 +143,7 @@ def main() -> int:
     weeks = cal["weeks"]
     totals = data["totals"]
     stars = data["stars"]
+    followers = data["followers"]
 
     cur, best = streak(weeks)
     pd, pn, active = peak(weeks)
@@ -153,6 +156,17 @@ def main() -> int:
         for d in w["contributionDays"]
     )
 
+    rank = calculate_rank(
+        all_commits=True,
+        commits=totals["commits"],
+        prs=totals["prs"],
+        issues=totals["issues"],
+        reviews=totals["reviews"],
+        stars=stars,
+        followers=followers,
+        repos=totals["repos"],
+    )
+
     left = (
         '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
         '<rect width="600" height="630" fill="#dbeafe"/>'
@@ -160,38 +174,39 @@ def main() -> int:
         '<line x1="600" y1="20" x2="600" y2="610" stroke="#1f2937" stroke-width="2" stroke-dasharray="6 4"/>'
         '<text x="60" y="72" font-family="Courier New,monospace" font-size="16" font-weight="700" letter-spacing="4" fill="#1f2937">ZINE</text>'
         '<text x="60" y="190" font-family="Arial Black,sans-serif" font-size="100" fill="#1f2937">lingion</text>'
-        f'<text x="60" y="234" font-family="Arial,sans-serif" font-size="18" fill="#1f2937">Harbin, China · blog.qdp.qzz.io</text>'
+        f'<text x="60" y="234" font-family="Arial,sans-serif" font-size="18" fill="#1f2937">Harbin, China · lingion.is-a.dev</text>'
         f'<text x="60" y="266" font-family="Arial,sans-serif" font-size="18" fill="#1f2937">GitHub member since {since}</text>'
         '<rect x="46" y="282" width="320" height="84" fill="#1d4ed8" opacity="0.22" transform="rotate(-2 200 322)"/>'
         f'<text x="60" y="356" font-family="Arial Black,sans-serif" font-size="80" fill="#1d4ed8">{n_with_thousands(total)}</text>'
         f'<text x="60" y="386" font-family="Arial,sans-serif" font-size="18" fill="#1f2937">Contributions · Last 12 months ({rng})</text>'
         '<g font-family="Arial,sans-serif" font-size="17" fill="#1f2937">'
         '<text x="60" y="436">Repository stars</text>'
-        '<text x="60" y="464">Commits (last year)</text>'
-        '<text x="60" y="492">Pull requests</text>'
-        '<text x="60" y="520">Issues opened</text>'
-        '<text x="60" y="548">Repos contributed to</text>'
+        '<text x="60" y="464">Commits · lifetime</text>'
+        '<text x="60" y="492">Pull requests · lifetime</text>'
+        '<text x="60" y="520">Issues opened · lifetime</text>'
+        '<text x="60" y="548">PR reviews · lifetime</text>'
         '</g>'
         '<g stroke="#1f2937" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round" opacity="0.5">'
         '<line x1="200" y1="432" x2="475" y2="432"/>'
-        '<line x1="212" y1="460" x2="475" y2="460"/>'
-        '<line x1="186" y1="488" x2="475" y2="488"/>'
-        '<line x1="190" y1="516" x2="475" y2="516"/>'
-        '<line x1="208" y1="544" x2="475" y2="544"/>'
+        '<line x1="220" y1="460" x2="475" y2="460"/>'
+        '<line x1="260" y1="488" x2="475" y2="488"/>'
+        '<line x1="255" y1="516" x2="475" y2="516"/>'
+        '<line x1="230" y1="544" x2="475" y2="544"/>'
         '</g>'
         '<g font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="end">'
         f'<text x="540" y="436">{stars}</text>'
         f'<text x="540" y="464">{n_with_thousands(totals["commits"])}</text>'
         f'<text x="540" y="492">{totals["prs"]}</text>'
         f'<text x="540" y="520">{totals["issues"]}</text>'
-        f'<text x="540" y="548">{totals["repos"]}</text>'
+        f'<text x="540" y="548">{n_with_thousands(totals["reviews"])}</text>'
         '</g>'
     )
 
     right = (
         '<text x="660" y="72" font-family="Courier New,monospace" font-size="16" font-weight="700" letter-spacing="4" fill="#1f2937">ACTIVITY</text>'
-        '<text x="660" y="196" font-family="Arial,sans-serif" font-size="72" font-weight="900" fill="#1d4ed8">B+</text>'
+        f'<text x="660" y="196" font-family="Arial,sans-serif" font-size="72" font-weight="900" fill="#1d4ed8">{rank["level"]}</text>'
         '<text x="660" y="232" font-family="Arial,sans-serif" font-size="18" fill="#1f2937">Activity Grade</text>'
+        f'<text x="660" y="260" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">TOP {rank["percentile"]:.1f}% · LIFETIME</text>'
         f'<text x="700" y="304" font-family="Arial Black,sans-serif" font-size="56" fill="#1f2937" text-anchor="middle">{cur}</text>'
         '<text x="700" y="332" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#1f2937" text-anchor="middle">CURRENT · DAYS</text>'
         f'<text x="970" y="304" font-family="Arial Black,sans-serif" font-size="56" fill="#1f2937" text-anchor="middle">{best}</text>'
@@ -218,7 +233,7 @@ def main() -> int:
 
     foot = (
         f'<text x="60" y="600" font-family="Georgia, \'Times New Roman\', serif" font-size="13" font-style="italic" opacity="0.72" fill="#1f2937">'
-        f'Actual data · GitHub GraphQL API · Peak {pd.strftime("%b %-d, %Y")}: {pn} · {active} active days'
+        f'GitHub Readme Stats rank · public repositories only · Followers {followers} · Peak {pd.strftime("%b %-d, %Y")}: {pn} · {active} active days'
         '</text></svg>'
     )
 
