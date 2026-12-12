@@ -207,12 +207,16 @@ def main() -> int:
         + f'<text x="60" y="306" font-family="Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="#2457c5">{n_with_thousands(total)}</text>'
         '<text x="66" y="338" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#53627d">CONTRIBUTIONS IN THE LAST 12 MONTHS</text>'
         f'<text x="66" y="362" font-family="Arial,sans-serif" font-size="14" fill="#71809a">{rng}</text>'
-        # grade panel
-        '<rect x="820" y="54" width="320" height="300" rx="22" fill="#e4ecff"/>'
+        # grade slip: a torn-off zine ticket, ink outline instead of a soft
+        # rounded panel; the grade letter gets the same marker treatment as
+        # the big contribution number so the two read as one hand.
+        '<rect x="820" y="54" width="320" height="300" fill="#e4ecff" stroke="#14213d" stroke-width="2"/>'
+        '<line x1="820" y1="112" x2="1140" y2="112" stroke="#14213d" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>'
         '<text x="854" y="94" font-family="Courier New,monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#53627d">ACTIVITY GRADE</text>'
-        f'<text x="850" y="218" font-family="Arial,sans-serif" font-size="116" font-weight="800" letter-spacing="-5" fill="#2457c5">{rank["level"]}</text>'
+        + highlighter(850, 218, rank["level"], 116, tracking=-5, angle=-2.2)
+        + f'<text x="850" y="218" font-family="Arial,sans-serif" font-size="116" font-weight="800" letter-spacing="-5" fill="#2457c5">{rank["level"]}</text>'
         f'<text x="856" y="252" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#2457c5">TOP {rank["percentile"]:.1f}%  ·  LIFETIME</text>'
-        '<line x1="854" y1="274" x2="1106" y2="274" stroke="#bdcbea" stroke-width="1.5"/>'
+        '<line x1="854" y1="274" x2="1106" y2="274" stroke="#14213d" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>'
         f'<text x="858" y="322" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#14213d">{cur}</text>'
         '<text x="858" y="340" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#71809a">CURRENT DAYS</text>'
         f'<text x="1000" y="322" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#14213d">{best}</text>'
