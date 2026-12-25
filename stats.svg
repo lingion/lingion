@@ -17,11 +17,11 @@
   <text x="20"  y="118" class="stat-label">Public repos</text>
   <text x="170" y="100" class="stat-num">168</text>
   <text x="170" y="118" class="stat-label">Total stars</text>
-  <text x="320" y="100" class="stat-num">17</text>
+  <text x="320" y="100" class="stat-num">18</text>
   <text x="320" y="118" class="stat-label">Followers</text>
 
   <!-- lang bar -->
   <text x="20" y="158" class="stat-label">Top languages</text>
-  <rect x="60.0" y="170" width="91.3" height="8" fill="#2f80ed" rx="4"/><rect x="153.3" y="170" width="66.2" height="8" fill="#4c71f2" rx="4"/><rect x="221.5" y="170" width="59.6" height="8" fill="#7c3aed" rx="4"/><rect x="283.0" y="170" width="52.3" height="8" fill="#10b981" rx="4"/><rect x="337.3" y="170" width="46.2" height="8" fill="#f59e0b" rx="4"/>
-  <text x="20" y="200" class="lang"><tspan fill="#2f80ed">Kotlin</tspan> 25.4%  ·  <tspan fill="#4c71f2">Java</tspan> 18.4%  ·  <tspan fill="#7c3aed">Python</tspan> 16.6%  ·  <tspan fill="#10b981">Swift</tspan> 14.5%  ·  <tspan fill="#f59e0b">JavaScript</tspan> 12.8%</text>
+  <rect x="60.0" y="170" width="91.3" height="8" fill="#2f80ed" rx="4"/><rect x="153.3" y="170" width="65.9" height="8" fill="#4c71f2" rx="4"/><rect x="221.2" y="170" width="59.6" height="8" fill="#7c3aed" rx="4"/><rect x="282.8" y="170" width="50.5" height="8" fill="#10b981" rx="4"/><rect x="335.3" y="170" width="46.0" height="8" fill="#f59e0b" rx="4"/>
+  <text x="20" y="200" class="lang"><tspan fill="#2f80ed">Kotlin</tspan> 25.4%  ·  <tspan fill="#4c71f2">Java</tspan> 18.3%  ·  <tspan fill="#7c3aed">Python</tspan> 16.6%  ·  <tspan fill="#10b981">Swift</tspan> 14.0%  ·  <tspan fill="#f59e0b">JavaScript</tspan> 12.8%</text>
 </svg>
