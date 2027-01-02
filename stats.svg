@@ -22,6 +22,6 @@
 
   <!-- lang bar -->
   <text x="20" y="158" class="stat-label">Top languages</text>
-  <rect x="60.0" y="170" width="89.9" height="8" fill="#2f80ed" rx="4"/><rect x="151.9" y="170" width="63.0" height="8" fill="#4c71f2" rx="4"/><rect x="216.9" y="170" width="57.7" height="8" fill="#7c3aed" rx="4"/><rect x="276.6" y="170" width="48.7" height="8" fill="#10b981" rx="4"/><rect x="327.2" y="170" width="44.4" height="8" fill="#f59e0b" rx="4"/>
-  <text x="20" y="200" class="lang"><tspan fill="#2f80ed">Kotlin</tspan> 25.0%  ·  <tspan fill="#4c71f2">Java</tspan> 17.5%  ·  <tspan fill="#7c3aed">Python</tspan> 16.0%  ·  <tspan fill="#10b981">Swift</tspan> 13.5%  ·  <tspan fill="#f59e0b">JavaScript</tspan> 12.3%</text>
+  <rect x="60.0" y="170" width="89.0" height="8" fill="#2f80ed" rx="4"/><rect x="151.0" y="170" width="62.4" height="8" fill="#4c71f2" rx="4"/><rect x="215.3" y="170" width="57.1" height="8" fill="#7c3aed" rx="4"/><rect x="274.5" y="170" width="48.2" height="8" fill="#10b981" rx="4"/><rect x="324.6" y="170" width="44.0" height="8" fill="#f59e0b" rx="4"/>
+  <text x="20" y="200" class="lang"><tspan fill="#2f80ed">Kotlin</tspan> 24.7%  ·  <tspan fill="#4c71f2">Java</tspan> 17.3%  ·  <tspan fill="#7c3aed">Python</tspan> 15.9%  ·  <tspan fill="#10b981">Swift</tspan> 13.4%  ·  <tspan fill="#f59e0b">JavaScript</tspan> 12.2%</text>
 </svg>
